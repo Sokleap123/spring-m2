@@ -1,6 +1,7 @@
 package kh.edu.istad.restapim2.repository;
 
 import kh.edu.istad.restapim2.model.User; // Fixed package path
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -9,36 +10,5 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public class UserRepository {
-
-    private List<User> users;
-
-    public UserRepository(){
-        users = new ArrayList<>();
-        User usrAdmin = new User(UUID.randomUUID(), "Administrator", "Admin", "qwer", true);
-        User usrEditor = new User(UUID.randomUUID(), "Editor", "editor", "qwer", false);
-        User usrCustomer = new User(UUID.randomUUID(), "JingJork", "jingjjork", "qwer", true);
-
-        users.add(usrAdmin);
-        users.add(usrEditor);
-        users.add(usrCustomer);
-    }
-
-    public List<User> selectAll() {
-        return users;
-    }
-
-    public Optional<User> selectById(UUID id) {
-        return users.stream()
-                .filter(user -> user.getId().equals(id))
-                .findFirst();
-    }
-
-    public void insert(User user) {
-        users.add(user);
-    }
-
-    public void deleteById(UUID id) {
-        users.removeIf(user -> user.getId().equals(id));
-    }
+public interface UserRepository extends JpaRepository<User, UUID> {
 }
